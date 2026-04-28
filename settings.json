@@ -1,0 +1,67 @@
+{
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/git-commit-reminder.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/tts.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "chrome-devtools-mcp@claude-plugins-official": true,
+    "github@claude-plugins-official": true,
+    "legal@knowledge-work-plugins": true,
+    "frontend-design@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "knowledge-work-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/knowledge-work-plugins"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "skipDangerousModePermissionPrompt": true,
+  "teammateMode": "tmux",
+  "allowedTools": [
+    "mcp__plugin_chrome-devtools-mcp_chrome-devtools__click",
+    "mcp__plugin_chrome-devtools-mcp_chrome-devtools__navigate_page",
+    "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_snapshot",
+    "mcp__plugin_chrome-devtools-mcp_chrome-devtools__take_screenshot",
+    "mcp__plugin_chrome-devtools-mcp_chrome-devtools__evaluate_script",
+    "Bash(xactions *)",
+    "Bash(openclaw *)",
+    "Bash(*xactions*)",
+    "Bash(*openclaw*)"
+  ],
+  "skipAutoPermissionPrompt": true,
+  "permissions": {
+    "defaultMode": "auto"
+  }
+}

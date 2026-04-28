@@ -1,0 +1,4 @@
+hooks/tts.env
+settings.local.json
+*.bak
+.DS_Store

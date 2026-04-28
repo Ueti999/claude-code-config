@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "my-local-project": {
+      "command": "node",
+      "args": ["/path/to/local/mcp-server/dist/index.js"],
+      "env": {
+        "API_KEY": "your_key_here"
+      }
+    }
+  }
+}
